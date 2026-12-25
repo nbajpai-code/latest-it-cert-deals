@@ -1,5 +1,8 @@
 # 🎓 Latest IT Certification Deals, Free Exams & Beta Programs
 
+[![CI](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nbajpai-code/latest-it-cert-deals)](https://github.com/nbajpai-code/latest-it-cert-deals/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+
 > **Auto-updated:** Daily via GitHub Actions  
 > **Last check:** 2026-03-10
 > ℹ️ 1 deal(s) have expired and are hidden. Update `data/deals.json` to remove them.
