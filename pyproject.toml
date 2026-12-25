@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certdeals-kit"
+version = "1.0.0"
+description = "Zero-dependency IT certification deals validator, expiry watchdog, ROI scorer, and budget optimizer"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Niraj Bajpai"}]
+keywords = ["certifications", "it-certs", "vouchers", "roi", "knapsack"]
+
+[project.scripts]
+certdeals-cli = "certdeals_kit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["certdeals_kit*"]
