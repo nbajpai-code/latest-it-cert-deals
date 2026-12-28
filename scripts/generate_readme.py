@@ -5,8 +5,9 @@ generate_readme.py
 Generates README.md from data/deals.json.
 
 Key behaviours:
-  - Expired deals (end_date in the past, ongoing=false) are EXCLUDED
+  - Expired deals (end_date/expiration_date in the past, ongoing=false) are EXCLUDED
   - Ongoing deals are always shown
+  - Preserves CI, Release, and License badges and documents certdeals-kit CLI
   - Providers sorted alphabetically within each section
 """
 
@@ -14,30 +15,41 @@ import json
 import os
 from datetime import datetime
 
-REPO_ROOT = os.path.join(os.path.dirname(__file__), '..')
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DEALS_FILE = os.path.join(REPO_ROOT, 'data', 'deals.json')
 README_FILE = os.path.join(REPO_ROOT, 'README.md')
 
 
-def load_deals():
-    with open(DEALS_FILE) as f:
+def load_deals(deals_file=DEALS_FILE):
+    with open(deals_file, encoding='utf-8') as f:
         return json.load(f)
 
 
-def is_active(deal):
+def get_end_date(deal):
+    """Return the ISO end/expiration date string if present."""
+    return deal.get('end_date') or deal.get('expiration_date')
+
+
+def is_active(deal, today=None):
     """Return True if the deal is currently active / not expired."""
-    if deal.get('status') != 'active':
+    if str(deal.get('status', '')).lower() != 'active':
         return False
     if deal.get('ongoing', False):
         return True
-    end_date_str = deal.get('end_date')
+    end_date_str = get_end_date(deal)
     if not end_date_str:
         return True  # No end date → assume still active
+    ref_date = today or datetime.now().date()
     try:
         end_date = datetime.strptime(end_date_str, '%Y-%m-%d').date()
-        return end_date >= datetime.now().date()
+        return end_date >= ref_date
     except ValueError:
         return True  # Malformed date → don't hide it
+
+
+def format_link_label(key):
+    """Convert snake_case link keys into clean human-readable labels."""
+    return key.replace('_', ' ').replace('-', ' ').strip().title()
 
 
 def format_deal_section(deal):
@@ -46,13 +58,12 @@ def format_deal_section(deal):
     title    = deal.get('title', '')
     value    = deal.get('value', '')
     links    = deal.get('links', {})
-    main_url = links.get('main', '#')
 
     # Status / expiry line
     if deal.get('ongoing'):
         status_line = 'Status: ✅ ACTIVE (Ongoing)'
     else:
-        end_date = deal.get('end_date', 'TBD')
+        end_date = get_end_date(deal) or 'TBD'
         status_line = f'Status: ✅ ACTIVE (Expires: {end_date})'
 
     # Eligibility / certifications
@@ -61,13 +72,13 @@ def format_deal_section(deal):
     if not certifications and deal.get('certification'):
         certifications = [deal['certification']]
 
-    # Programs (e.g. Microsoft partner)
+    # Programs (e.g. Microsoft)
     programs = deal.get('programs', [])
 
     # How to claim
     steps = deal.get('how_to_claim', [])
 
-    # Includes list (e.g. ISC2)
+    # Includes list
     includes = deal.get('includes', [])
 
     lines = [f'### {provider} — {title}', status_line]
@@ -86,7 +97,7 @@ def format_deal_section(deal):
             lines.append(f"- **{p['name']}:** {p['benefit']} _{p.get('eligibility', '')}_")
 
     if includes:
-        lines.append('**What\'s Included:**')
+        lines.append("**What's Included:**")
         for i in includes:
             lines.append(f'- ✅ {i}')
 
@@ -100,7 +111,7 @@ def format_deal_section(deal):
     # Links
     link_parts = []
     for key, url in links.items():
-        label = key.capitalize()
+        label = format_link_label(key)
         link_parts.append(f'[{label}]({url})')
     if link_parts:
         lines.append('**Links:** ' + ' · '.join(link_parts))
@@ -125,17 +136,25 @@ def format_beta_sources(beta_sources):
     return '\n\n'.join(sections)
 
 
-def generate_readme(data):
-    today = datetime.now().strftime('%Y-%m-%d')
+def generate_readme(data, today=None):
+    ref_date = today or datetime.now().date()
+    today_str = ref_date.strftime('%Y-%m-%d')
 
-    all_deals  = data.get('deals', [])
-    active_deals = [d for d in all_deals if is_active(d)]
+    all_deals = data.get('deals', [])
+    active_deals = [d for d in all_deals if is_active(d, today=ref_date)]
     expired_count = len(all_deals) - len(active_deals)
 
     beta_sources = data.get('beta_sources', [])
 
-    # Sort active deals: ongoing first, then by provider name
-    active_deals.sort(key=lambda d: (not d.get('ongoing', False), d.get('provider', '')))
+    # Sort active deals: time-limited urgent deals first, then ongoing alphabetically by provider/title
+    active_deals.sort(
+        key=lambda d: (
+            bool(d.get('ongoing', False)),
+            get_end_date(d) or '9999-12-31',
+            d.get('provider', ''),
+            d.get('title', ''),
+        )
+    )
 
     deal_sections = '\n\n'.join(format_deal_section(d) for d in active_deals)
     beta_section  = format_beta_sources(beta_sources)
@@ -146,11 +165,14 @@ def generate_readme(data):
 
     return f"""# 🎓 Latest IT Certification Deals, Free Exams & Beta Programs
 
+[![CI](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nbajpai-code/latest-it-cert-deals)](https://github.com/nbajpai-code/latest-it-cert-deals/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > **Auto-updated:** Daily via GitHub Actions  
-> **Last check:** {today}{expired_note}
+> **Last check:** {today_str}{expired_note}
 
 A curated list of **free** IT certification exam vouchers, beta exam opportunities,
-and discount codes from major cloud providers and IT certification vendors.
+and discount codes from major cloud providers and IT certification vendors — backed by
+[`certdeals-kit`](certdeals_kit/), a zero-dependency Python validator, ROI scorer, and budget optimizer.
 
 ---
 
@@ -158,6 +180,7 @@ and discount codes from major cloud providers and IT certification vendors.
 
 - [Active Free Voucher Programs](#-active-free-voucher-programs)
 - [Beta Exam Opportunities](#-beta-exam-opportunities)
+- [CLI & Python Toolkit (`certdeals-kit`)](#-cli--python-toolkit-certdeals-kit)
 - [How to Get Notified](#-how-to-get-notified)
 - [Daily Deal Tracker](cert-deals-update.md)
 
@@ -165,7 +188,7 @@ and discount codes from major cloud providers and IT certification vendors.
 
 ## 🎯 Active Free Voucher Programs
 
-_{len(active_deals)} active program(s) as of {today}_
+_{len(active_deals)} active program(s) as of {today_str}_
 
 {deal_sections}
 
@@ -180,10 +203,30 @@ Check these sources **weekly** — spots fill up fast:
 
 ---
 
+## 🛠️ CLI & Python Toolkit (`certdeals-kit`)
+
+Install locally and audit deals or optimize your exam budget with 0/1 knapsack selection:
+
+```bash
+pip install -e .
+
+# Audit data/deals.json for schema validity, expiry urgency, and ROI ranking
+certdeals-cli audit data/deals.json
+
+# Optimize certifications within a fixed USD budget
+certdeals-cli optimize --budget 300 --options-json '[
+  {{"code":"OCI-FOUND","vendor":"Oracle","retail_usd":95,"discounted_usd":0}},
+  {{"code":"CKA","vendor":"CNCF","retail_usd":395,"discounted_usd":200}},
+  {{"code":"AZ-104","vendor":"Microsoft","retail_usd":165,"discounted_usd":80}}
+]'
+```
+
+---
+
 ## 📅 How to Get Notified
 
 ### Automated Tracking
-- ✅ Every day at 9 AM UTC — script checks all major vendor feeds
+- ✅ Every day at 9 AM UTC — script checks major vendor feeds
 - ✅ [Watch / Star this repo](https://github.com/nbajpai-code/latest-it-cert-deals/subscription) to receive update notifications
 - ✅ RSS feed updates committed daily to [`cert-deals-update.md`](cert-deals-update.md)
 
@@ -195,7 +238,7 @@ Check these sources **weekly** — spots fill up fast:
 - [Google Cloud](https://www.linkedin.com/showcase/google-cloud/)
 
 **Subscribe to Newsletters / Blogs:**
-- [Microsoft Born to Learn](https://borntolearn.mslearn.net/)
+- [Microsoft Learn Credentials](https://learn.microsoft.com/en-us/credentials/)
 - [AWS Training & Certification Blog](https://aws.amazon.com/blogs/training-and-certification/)
 - [Linux Foundation Newsletter](https://www.linuxfoundation.org/newsletter/)
 
@@ -212,7 +255,8 @@ Found a new deal? Please contribute!
 
 1. Fork this repository
 2. Add the deal to [`data/deals.json`](data/deals.json) following the existing schema
-3. Submit a pull request
+3. Validate locally with `certdeals-cli audit data/deals.json`
+4. Submit a pull request
 
 **Schema example:**
 ```json
@@ -251,10 +295,11 @@ Made with ❤️ for the IT certification community | Auto-updated via GitHub Ac
 def main():
     data = load_deals()
     readme = generate_readme(data)
-    with open(README_FILE, 'w') as f:
+    with open(README_FILE, 'w', encoding='utf-8') as f:
         f.write(readme)
-    print(f'✅ README.md generated successfully.')
-    print(f'   Active deals: {len([d for d in data.get("deals", []) if is_active(d)])}')
+    active_count = len([d for d in data.get('deals', []) if is_active(d)])
+    print('✅ README.md generated successfully.')
+    print(f'   Active deals: {active_count}')
 
 
 if __name__ == '__main__':

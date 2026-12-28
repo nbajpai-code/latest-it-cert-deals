@@ -1,81 +1,82 @@
-import requests
-import re
-from datetime import datetime
-import os
+#!/usr/bin/env python3
+"""Fetch and format seasonal Black Friday deals into archive/blackfriday.md."""
 
-def get_deals():
-    url = "https://raw.githubusercontent.com/mRs-/Black-Friday-Deals/master/README.md"
+from datetime import datetime, timezone
+import os
+import re
+import requests
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUTPUT_FILE = os.path.join(REPO_ROOT, "archive", "blackfriday.md")
+SOURCE_URL = "https://raw.githubusercontent.com/mRs-/Black-Friday-Deals/master/README.md"
+
+
+def get_deals(timeout=15):
     try:
-        response = requests.get(url)
+        response = requests.get(SOURCE_URL, timeout=timeout)
         response.raise_for_status()
         return response.text
     except Exception as e:
         print(f"Error fetching deals: {e}")
         return None
 
+
 def parse_deals(content):
     deals = []
-    # Simple regex to find links and text in list items
-    # Looking for format: - [Title](Link) - Description or similar
-    # Adjusting regex to capture various formats commonly found in markdown lists
-    
-    lines = content.split('\n')
+    lines = content.split("\n")
     current_category = "General"
     in_toc = False
-    
+
     for line in lines:
         line = line.strip()
-        
-        # Check for headers as categories
-        if line.startswith('##'):
-            header = line.lstrip('#').strip()
+
+        if line.startswith("##"):
+            header = line.lstrip("#").strip()
             if "Table of Contents" in header:
                 in_toc = True
                 continue
-            else:
-                in_toc = False
-                current_category = header
+            in_toc = False
+            current_category = header
             continue
-            
-        # Skip if we are in TOC
+
         if in_toc:
             continue
 
-        # Check for table rows
-        if line.startswith('|'):
-            # Skip header separator lines
-            if '---' in line:
+        if line.startswith("|"):
+            if "---" in line:
                 continue
-                
-            parts = [p.strip() for p in line.split('|')]
-            # Expected format: | Emoji | [Title](Link) | Description | Discount |
-            # parts will be ['', 'Emoji', '[Title](Link)', 'Description', 'Discount', '']
-            
+
+            parts = [p.strip() for p in line.split("|")]
             if len(parts) >= 5:
                 link_col = parts[2]
                 description = parts[3]
-                
-                # Extract title and link from [Title](Link)
-                match = re.search(r'\[(.*?)\]\((.*?)\)', link_col)
+                match = re.search(r"\[(.*?)\]\((.*?)\)", link_col)
                 if match:
-                    title = match.group(1).strip()
-                    link = match.group(2).strip()
-                    
                     deals.append({
-                        'category': current_category,
-                        'title': title,
-                        'link': link,
-                        'description': description
+                        "category": current_category,
+                        "title": match.group(1).strip(),
+                        "link": match.group(2).strip(),
+                        "description": description,
                     })
-            
+
     return deals
 
-def generate_markdown(deals):
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S UTC")
-    
-    md = f"""# 🛍️ Black Friday & Cyber Monday Deals {datetime.now().year}
 
-> **Auto-updated hourly** from Nov 1 to Dec 15.
+def slugify_heading(text):
+    """Create a GitHub-compatible markdown anchor slug."""
+    slug = re.sub(r"[^\w\s-]", "", text.lower(), flags=re.ASCII)
+    slug = re.sub(r"\s+", "-", slug.strip())
+    slug = re.sub(r"-+", "-", slug)
+    return slug
+
+
+def generate_markdown(deals):
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.strftime("%Y-%m-%d %H:%M:%S UTC")
+
+    md = f"""# 🛍️ Black Friday & Cyber Monday Deals {now_dt.year}
+
+> **Auto-updated every 6 hours** from Nov 1 to Dec 15.
 > Last updated: `{now}`
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -83,56 +84,41 @@ def generate_markdown(deals):
 
 Here is a curated list of the best Black Friday deals for developers, macOS/iOS software, and books.
 
-> **✨ NEW: [View Interactive Version with Filters →](https://nbajpai-code.github.io/latest-it-cert-deals/blackfriday.html)**  
-> Filter by category, search deals, and enjoy a better browsing experience!
+> **✨ Interactive Version:** [View Interactive Version with Filters →](https://nbajpai-code.github.io/latest-it-cert-deals/archive/blackfriday.html)
 
 ## 🏷️ Active Deals
 
 **Table of Contents**
 
 """
-    # Group deals by category
     grouped_deals = {}
     for deal in deals:
-        cat = deal['category']
-        if cat not in grouped_deals:
-            grouped_deals[cat] = []
-        grouped_deals[cat].append(deal)
-    
+        grouped_deals.setdefault(deal["category"], []).append(deal)
+
     sorted_categories = sorted(grouped_deals.keys())
-    
-    # Generate TOC
+
     for cat in sorted_categories:
-        # Create anchor link (simple version matching reformat script)
-        anchor = cat.lower().replace(' ', '-').replace('🛠', '').replace('🤖', '').replace('📢', '').replace('🔒', '').replace('🎛', '').replace('📌', '').replace('🎥', '').replace('🎨', '').replace('🏝️', '').replace('🗣️', '').replace('🎓', '').replace('📖', '').replace('👩‍🎓', '').replace('📈', '').replace('🏃', '').replace('🎁', '').replace('🎶', '').replace('🤑', '').replace('🗺️', '').replace('🔎', '').replace('🏡', '').replace('🕹', '').strip()
-        anchor = re.sub(r'-+', '-', anchor)
+        anchor = slugify_heading(cat)
         md += f"- [{cat}](#{anchor})\n"
-    
+
     md += "\n"
-    
-    # Generate Category Tables
+
     for cat in sorted_categories:
         md += f"### {cat}\n\n"
         md += "| Deal | Description | Link |\n"
         md += "|:---|:---|:---:|\n"
-        
+
         for deal in grouped_deals[cat]:
-            # Create a nice button for the link
             link_btn = f"[👉 Get Deal]({deal['link']})"
-            
-            # Escape pipes in description to not break table
-            desc = deal['description'].replace('|', '\|')
-            title = deal['title'].replace('|', '\|')
-            
+            desc = deal["description"].replace("|", r"\|")
+            title = deal["title"].replace("|", r"\|")
             md += f"| **{title}** | {desc} | {link_btn} |\n"
-        
+
         md += "\n"
-        
-    md += """
----
-*Deals sourced from community repositories.*
-"""
+
+    md += "---\n*Deals sourced from community repositories.*\n"
     return md
+
 
 def main():
     print("Fetching deals...")
@@ -148,11 +134,12 @@ def main():
     print("Generating markdown...")
     md_content = generate_markdown(deals)
 
-    output_file = "blackfriday.md"
-    with open(output_file, "w") as f:
+    os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(md_content)
-    
-    print(f"Successfully updated {output_file}")
+
+    print(f"Successfully updated {OUTPUT_FILE}")
+
 
 if __name__ == "__main__":
     main()

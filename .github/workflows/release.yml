@@ -18,9 +18,9 @@ jobs:
           python-version: "3.11"
       - name: Run tests and build package
         run: |
-          python -m pip install -q build pytest ruff bandit
-          ruff check certdeals_kit tests --select E9,F63,F7,F82
-          bandit -r certdeals_kit -ll -q
+          python -m pip install -q build pytest ruff bandit pyyaml requests beautifulsoup4 lxml python-dateutil
+          ruff check certdeals_kit scripts tests --select E9,F63,F7,F82
+          bandit -r certdeals_kit scripts -ll -q
           PYTHONPATH=. pytest -v
           python -m build
           (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS.txt)

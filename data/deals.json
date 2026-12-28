@@ -1,164 +1,153 @@
 {
     "deals": [
         {
-            "id": "aws-etc-2025",
+            "id": "aws-etc-farewell-2026",
             "provider": "AWS",
-            "title": "Emerging Talent Community (ETC)",
+            "title": "Emerging Talent Community (ETC) — Final Farewell Voucher Claim",
             "status": "active",
-            "ongoing": true,
-            "eligibility": "Must earn qualifying badges in AWS Educate, AWS re/Start, or AWS Academy. Age 18+",
-            "voucher_expiration": "August-September 2026",
+            "ongoing": false,
+            "end_date": "2026-12-31",
+            "eligibility": "Qualifying past AWS Emerging Talent Community members only (ETC retired Dec 9, 2026; check email for unique claim link before Dec 31, 2026 12:00 UTC)",
             "certifications": [
                 "AWS Certified Cloud Practitioner (CLF-C02)",
                 "AWS Certified AI Practitioner (AIF-C01)",
                 "AWS Certified Solutions Architect - Associate",
                 "AWS Certified Developer - Associate",
-                "AWS Certified SysOps Administrator - Associate",
                 "AWS Certified Data Engineer - Associate",
-                "AWS Certified Machine Learning Engineer - Associate"
+                "AWS Certified Machine Learning Engineer - Associate",
+                "AWS Certified CloudOps Engineer - Associate"
             ],
-            "value": "$150–$300 per exam saved",
+            "value": "$100–$150 per exam saved (100% off voucher)",
             "how_to_claim": [
-                "Complete AWS Training program (Educate / re:Start / Academy)",
-                "Earn qualifying badge",
-                "Use ETC points to request voucher",
-                "Redeem at AWS Certification portal"
+                "Check email (including spam) for 'Thank you from the AWS Emerging Talent Community'",
+                "Submit voucher request via your unique claim link before December 31, 2026 at 12:00 UTC",
+                "Watch for Pearson VUE redemption instructions by January 15, 2027"
             ],
             "links": {
-                "main": "https://aws.amazon.com/training/emerging-talent-community/",
-                "info": "https://dev.to/uniyalmanas/how-to-get-aws-certifications-for-free-in-2025-554c"
+                "main": "https://builder.aws.com/",
+                "certifications": "https://aws.amazon.com/certification/"
             }
         },
         {
-            "id": "aws-discount-retake-2025",
+            "id": "aws-builder-center-student-rewards",
             "provider": "AWS",
-            "title": "25% Discount + Free Retake (EXPIRED)",
-            "status": "expired",
-            "ongoing": false,
-            "start_date": "2025-11-10",
-            "end_date": "2026-02-15",
-            "eligibility": "Was available to everyone",
-            "discount": "25% off any AWS certification exam",
-            "free_retake": true,
-            "certifications": [
-                "All AWS Certifications"
-            ],
-            "value": "$37.50–$112.50 saved + free retake",
-            "how_to_claim": [],
-            "links": {
-                "main": "https://aws.amazon.com/certification/"
-            }
-        },
-        {
-            "id": "oracle-oci-foundations",
-            "provider": "Oracle",
-            "title": "Cloud Infrastructure Foundations — Always Free",
+            "title": "Builder Center Student Rewards",
             "status": "active",
             "ongoing": true,
-            "cost": "$0",
-            "certification": "Oracle Cloud Infrastructure Foundations Associate",
+            "eligibility": "Accredited higher-education students (18+) verified via SheerID on AWS Builder Center",
             "certifications": [
-                "Oracle Cloud Infrastructure 2024 Foundations Associate (1Z0-1085-24)"
-            ],
-            "prerequisites": "None",
-            "format": "Online proctored exam",
-            "value": "$95 saved",
-            "how_to_claim": [
-                "Create Oracle Cloud account (free)",
-                "Complete free training at Oracle University",
-                "Schedule exam at no cost",
-                "Take exam online"
-            ],
-            "links": {
-                "main": "https://www.oracle.com/cloud/free/",
-                "cert": "https://education.oracle.com/oracle-cloud-infrastructure-2024-foundations-associate/pexam_1Z0-1085-24"
-            }
-        },
-        {
-            "id": "isc2-cc-1mcc",
-            "provider": "(ISC)²",
-            "title": "One Million Certified in Cybersecurity",
-            "status": "active",
-            "ongoing": true,
-            "cost": "$0",
-            "certifications": [
-                "Certified in Cybersecurity (CC)"
+                "AWS Certified Cloud Practitioner (CLF-C02)",
+                "AWS Certified AI Practitioner (AIF-C01)"
             ],
             "includes": [
-                "Free exam voucher",
-                "Free exam retake (if needed)",
-                "Free training materials",
-                "1 year (ISC)² Associate membership"
+                "12-month AWS Skill Builder subscription upon verification",
+                "$10 AWS credits at 7 badges + $20 AWS credits at 14 badges",
+                "$100 Foundational AWS Certification exam voucher at 21 badges"
             ],
-            "value": "$50 (exam) + $99 (retake) + $50 (membership) = $199 saved",
+            "value": "$100 (exam) + ~$149 (Skill Builder) + $30 (credits) = $279 saved",
             "how_to_claim": [
-                "Register at isc2.org/landing/1mcc",
-                "Complete free self-paced training",
-                "Schedule exam through Pearson VUE",
-                "Pass and get certified"
+                "Sign in at builder.aws.com with an AWS Builder ID",
+                "Open Student Rewards and verify student status via SheerID",
+                "Complete your profile and earn community/learning badges",
+                "Claim your $100 Foundational exam voucher upon reaching 21 badges"
             ],
             "links": {
-                "main": "https://www.isc2.org/landing/1mcc"
+                "main": "https://builder.aws.com/",
+                "certifications": "https://aws.amazon.com/certification/"
             }
         },
         {
-            "id": "microsoft-partner-programs",
-            "provider": "Microsoft",
-            "title": "Partner Programs",
+            "id": "oracle-oci-foundations-free",
+            "provider": "Oracle",
+            "title": "OCI Foundations & AI Foundations — Always Free",
             "status": "active",
             "ongoing": true,
+            "cost": "$0",
+            "eligibility": "Open to all — no prerequisites required",
+            "certifications": [
+                "Oracle Cloud Infrastructure 2026 Foundations Associate (1Z0-1085-26)",
+                "Oracle Cloud Infrastructure 2026 AI Foundations Associate (1Z0-1122-26)"
+            ],
+            "format": "Online exam via Oracle MyLearn",
+            "value": "$190 saved (2 free Foundations exams + free official training)",
+            "how_to_claim": [
+                "Create a free Oracle account and sign in at mylearn.oracle.com",
+                "Enroll in the OCI Foundations Associate or OCI AI Foundations Associate learning path",
+                "Complete the self-paced training modules",
+                "Take the online certification exam directly in MyLearn at no cost"
+            ],
+            "links": {
+                "main": "https://mylearn.oracle.com/",
+                "cloud_free": "https://www.oracle.com/cloud/free/"
+            }
+        },
+        {
+            "id": "microsoft-training-partner-programs",
+            "provider": "Microsoft",
+            "title": "Virtual Training Days, Partner LevelUp & Applied Skills",
+            "status": "active",
+            "ongoing": true,
+            "eligibility": "Virtual Training Days and Applied Skills are open to all; LevelUp requires Microsoft AI Cloud Partner Program membership",
+            "certifications": [
+                "Microsoft Certified: Azure Fundamentals (AZ-900)",
+                "Microsoft Certified: Azure AI Fundamentals (AI-900)",
+                "Microsoft Certified: Azure Data Fundamentals (DP-900)",
+                "Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)",
+                "Microsoft Applied Skills Credentials"
+            ],
             "programs": [
                 {
-                    "name": "Partner Certification Week",
-                    "benefit": "100% off exam voucher",
-                    "eligibility": "Microsoft Partners attending instructor-led training"
+                    "name": "Microsoft Virtual Training Days",
+                    "benefit": "50% off eligible Fundamentals exams (when active for the session/region)",
+                    "eligibility": "Open to all registered attendees"
                 },
                 {
-                    "name": "Partner LevelUp",
-                    "benefit": "100% off exam voucher",
-                    "eligibility": "Microsoft Partner employees"
+                    "name": "Partner LevelUp & Certification Week",
+                    "benefit": "Up to 100% off role-based exam vouchers",
+                    "eligibility": "Microsoft AI Cloud Partner Program (MAICPP) employees"
                 },
                 {
-                    "name": "Power Up Program",
-                    "benefit": "100% off exam voucher",
-                    "eligibility": "Individuals from non-technical backgrounds"
+                    "name": "Microsoft Applied Skills",
+                    "benefit": "100% free interactive lab assessments & verifiable credentials",
+                    "eligibility": "Open to all"
                 }
             ],
-            "value": "$99–$165 per exam saved",
+            "value": "$50–$165 per exam saved",
             "how_to_claim": [
-                "Check current active programs at Microsoft Training Days",
-                "Confirm eligibility for your target program",
-                "Register via the program-specific enrollment link",
-                "Receive voucher code and redeem at Pearson VUE"
+                "Check active Microsoft Virtual Training Days at microsoft.com/en-us/events",
+                "Confirm the session description lists an exam discount before registering",
+                "Attend the full session and book via Pearson VUE with the same email (discount links within ~5 business days)",
+                "For free hands-on credentials anytime, complete a Microsoft Applied Skills assessment on Microsoft Learn"
             ],
             "links": {
-                "main": "https://www.microsoft.com/en-us/trainingdays",
-                "partner": "https://partner.microsoft.com/en-us/training/training-center"
+                "main": "https://www.microsoft.com/en-us/events",
+                "credentials": "https://learn.microsoft.com/en-us/credentials/",
+                "applied_skills": "https://learn.microsoft.com/en-us/credentials/applied-skills/"
             }
         },
         {
-            "id": "gcp-skill-badges",
+            "id": "gcp-skills-gear-get-certified",
             "provider": "Google Cloud",
-            "title": "Skill Badges & Game Day Events",
+            "title": "Google Skills & GEAR Get Certified Cohorts",
             "status": "active",
             "ongoing": true,
-            "eligibility": "Open to all — some campaigns require Google Cloud skills game enrollment",
+            "eligibility": "Google Skills is open to all; GEAR Get Certified cohorts open periodically with cohort-specific eligibility",
             "certifications": [
                 "Google Cloud Digital Leader",
                 "Google Cloud Associate Cloud Engineer",
                 "Google Cloud Professional Cloud Architect"
             ],
-            "value": "Free labs, skill badges, and periodic exam vouchers (~$200 value)",
+            "value": "Free labs, skill badges, and cohort exam vouchers (~$200 value)",
             "how_to_claim": [
-                "Sign up at Google Cloud Skills Boost (cloud.google.com/training)",
+                "Sign up at skills.google (formerly Google Cloud Skills Boost)",
                 "Complete learning paths and earn skill badges",
-                "Watch for 'Google Cloud Next' and 'Cloud Skills Challenge' campaigns for free exam vouchers",
-                "Redeem vouchers at Kryterion Webassessor"
+                "Apply for upcoming GEAR Get Certified cohorts at developers.google.com/program/gear/getcertified",
+                "Complete required milestones and capstone sessions to unlock a free exam voucher"
             ],
             "links": {
-                "main": "https://cloud.google.com/training",
-                "skills_boost": "https://www.cloudskillsboost.google/",
-                "certifications": "https://cloud.google.com/certification"
+                "main": "https://www.skills.google/",
+                "get_certified": "https://developers.google.com/program/gear/getcertified",
+                "certifications": "https://cloud.google.com/learn/certification"
             }
         },
         {
@@ -174,17 +163,63 @@
                 "Certified Kubernetes Administrator (CKA)",
                 "Linux Foundation Certified System Administrator (LFCS)"
             ],
-            "value": "Free training courses + up to 40% exam discounts during campaign periods",
+            "value": "Free training courses + up to 40% exam discounts (~$158 saved during sales)",
             "how_to_claim": [
-                "Visit training.linuxfoundation.org",
-                "Filter by 'Free' to find no-cost courses",
-                "Watch for Linux Foundation anniversary and KubeCon sale campaigns",
-                "Apply promo codes at checkout for exam discounts"
+                "Browse free courses and OpenSSF security modules at training.linuxfoundation.org/resources/",
+                "Complete self-paced training (e.g., LFS101 Introduction to Linux)",
+                "Watch for KubeCon, Cyber Monday, and anniversary sales for 30%–40% off exam bundles",
+                "Apply active promo codes at checkout"
             ],
             "links": {
-                "main": "https://training.linuxfoundation.org",
-                "free_courses": "https://training.linuxfoundation.org/resources/free-courses/",
+                "main": "https://training.linuxfoundation.org/",
+                "free_courses": "https://training.linuxfoundation.org/resources/",
                 "certifications": "https://training.linuxfoundation.org/certification/"
+            }
+        },
+        {
+            "id": "fortinet-training-fcf",
+            "provider": "Fortinet",
+            "title": "Training Institute — Free Cybersecurity Fundamentals (FCF)",
+            "status": "active",
+            "ongoing": true,
+            "cost": "$0",
+            "eligibility": "Open to all (proctored exam vouchers also available via Fortinet Authorized Academic Partners for enrolled students)",
+            "certifications": [
+                "Fortinet Certified Fundamentals (FCF) in Cybersecurity"
+            ],
+            "value": "$100 in free self-paced cybersecurity training & Credly digital badges",
+            "how_to_claim": [
+                "Create a free account at training.fortinet.com",
+                "Enroll in the Fortinet Certified Fundamentals (FCF) self-paced curriculum",
+                "Complete the modules and built-in assessments",
+                "Claim your verified digital badge via Credly"
+            ],
+            "links": {
+                "main": "https://training.fortinet.com/"
+            }
+        },
+        {
+            "id": "cisco-netacad-free-badges",
+            "provider": "Cisco",
+            "title": "Networking Academy — Free Courses & Credly Badges",
+            "status": "active",
+            "ongoing": true,
+            "cost": "$0",
+            "eligibility": "Open to all",
+            "certifications": [
+                "Introduction to Cybersecurity (Credly Badge)",
+                "Networking Basics (Credly Badge)",
+                "Python Essentials 1 & 2 (Credly Badge)"
+            ],
+            "value": "Free self-paced courses, Packet Tracer labs, and verified Credly badges",
+            "how_to_claim": [
+                "Create a free account at netacad.com",
+                "Enroll in free self-paced Cybersecurity, Networking, AI, or Python courses",
+                "Complete the course labs and final assessment",
+                "Accept and share your verified Credly digital badge"
+            ],
+            "links": {
+                "main": "https://www.netacad.com/"
             }
         }
     ],
@@ -193,38 +228,39 @@
             "provider": "Microsoft",
             "discount": "80% off (first 300 registrants) + 25% off next exam",
             "sources": [
+                "https://learn.microsoft.com/en-us/credentials/",
                 "https://techcommunity.microsoft.com/category/learn",
-                "https://twitter.com/MicrosoftLearn",
-                "https://borntolearn.mslearn.net/"
+                "https://www.linkedin.com/showcase/microsoft-learn/"
             ]
         },
         {
             "provider": "AWS",
-            "discount": "50% off or free",
+            "discount": "50% off or free during beta windows",
             "sources": [
-                "https://www.linkedin.com/showcase/aws-training-and-certification/",
                 "https://aws.amazon.com/blogs/training-and-certification/",
-                "https://twitter.com/AWSTrainCert"
+                "https://www.linkedin.com/showcase/aws-training-and-certification/",
+                "https://builder.aws.com/"
             ]
         },
         {
             "provider": "CompTIA",
-            "discount": "Free or heavily discounted",
+            "discount": "Heavily discounted beta exams (~$50) via pilot invitations",
             "sources": [
-                "https://www.comptia.org/testing/beta-exams"
+                "https://www.comptia.org/how-to-shape-the-future/network-of-experts",
+                "https://www.comptia.org/landing-pages/schedule-exam"
             ]
         },
         {
             "provider": "Google Cloud",
-            "discount": "Varies — typically free for active campaigns",
+            "discount": "Varies — discounted or free during beta campaigns",
             "sources": [
                 "https://cloud.google.com/blog/",
-                "https://www.cloudskillsboost.google/"
+                "https://www.skills.google/"
             ]
         },
         {
             "provider": "Cisco",
-            "discount": "Varies — check DevNet and Learning Network",
+            "discount": "Varies — check DevNet and Cisco Learning Network",
             "sources": [
                 "https://learningnetwork.cisco.com/s/",
                 "https://developer.cisco.com/certification/"

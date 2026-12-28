@@ -121,9 +121,16 @@ def audit_deals_payload(
             cert_count = 0
         savings = parse_value_usd(str(deal.get("value", "")))
         urgency, days_left = _classify_expiry(
-            str(deal.get("expiration_date") or deal.get("voucher_expiration") or ""),
+            str(
+                deal.get("end_date")
+                or deal.get("expiration_date")
+                or deal.get("voucher_expiration")
+                or ""
+            ),
             today,
         )
+        if status == "expired" and urgency == "ONGOING":
+            urgency = "EXPIRED"
 
         is_active = status == "active" and urgency != "EXPIRED"
         if is_active:

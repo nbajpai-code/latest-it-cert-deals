@@ -17,11 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install test & security tooling
-        run: python -m pip install -q pytest ruff bandit
+      - name: Install test, script & security tooling
+        run: python -m pip install -q pytest ruff bandit pyyaml requests beautifulsoup4 lxml python-dateutil
+      - name: Validate GitHub Actions YAML
+        run: |
+          python -c "import glob, yaml; [yaml.safe_load(open(p)) for p in glob.glob('.github/workflows/*.yml')]; print('All workflow YAML files valid')"
       - name: Ruff lint
-        run: ruff check certdeals_kit tests --select E9,F63,F7,F82
+        run: ruff check certdeals_kit scripts tests --select E9,F63,F7,F82
       - name: Bandit SAST
-        run: bandit -r certdeals_kit -ll -q
+        run: bandit -r certdeals_kit scripts -ll -q
       - name: Run pytest
         run: PYTHONPATH=. pytest -v
