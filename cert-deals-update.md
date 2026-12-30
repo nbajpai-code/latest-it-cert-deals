@@ -1,5 +1,5 @@
 # 📊 Daily IT Certification Deal Tracker
-**Last Updated:** 2026-12-29  
+**Last Updated:** 2026-12-30  
 **Status:** Automated check completed ✅
 
 ---
@@ -20,7 +20,6 @@
 ## 📰 Latest Certification News (Last 14 Days)
 
 - **[Cisco Learning]** [Day 6: Prompt Engineering Basics: How to Get Better Answers from Generative AI](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-6/) _(2026-12-26)_
-- **[Cisco Learning]** [12 Days of Learning 2026: Your Daily Guide from First Steps to What’s Next](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-1/) _(2026-12-21)_
 
 ---
 
