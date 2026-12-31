@@ -3,7 +3,7 @@
 [![CI](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nbajpai-code/latest-it-cert-deals)](https://github.com/nbajpai-code/latest-it-cert-deals/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Auto-updated:** Daily via GitHub Actions  
-> **Last check:** 2026-12-30
+> **Last check:** 2026-12-31
 
 A curated list of **free** IT certification exam vouchers, beta exam opportunities,
 and discount codes from major cloud providers and IT certification vendors — backed by
@@ -23,7 +23,7 @@ and discount codes from major cloud providers and IT certification vendors — b
 
 ## 🎯 Active Free Voucher Programs
 
-_8 active program(s) as of 2026-12-30_
+_8 active program(s) as of 2026-12-31_
 
 ### AWS — Emerging Talent Community (ETC) — Final Farewell Voucher Claim
 Status: ✅ ACTIVE (Expires: 2026-12-31)
