@@ -3,7 +3,9 @@
 [![CI](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nbajpai-code/latest-it-cert-deals)](https://github.com/nbajpai-code/latest-it-cert-deals/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Auto-updated:** Daily via GitHub Actions  
-> **Last check:** 2026-12-31
+> **Last check:** 2027-01-01
+> ℹ️ 1 deal(s) have expired and are hidden. Update `data/deals.json` to remove them.
+
 
 A curated list of **free** IT certification exam vouchers, beta exam opportunities,
 and discount codes from major cloud providers and IT certification vendors — backed by
@@ -23,25 +25,7 @@ and discount codes from major cloud providers and IT certification vendors — b
 
 ## 🎯 Active Free Voucher Programs
 
-_8 active program(s) as of 2026-12-31_
-
-### AWS — Emerging Talent Community (ETC) — Final Farewell Voucher Claim
-Status: ✅ ACTIVE (Expires: 2026-12-31)
-**Eligibility:** Qualifying past AWS Emerging Talent Community members only (ETC retired Dec 9, 2026; check email for unique claim link before Dec 31, 2026 12:00 UTC)
-**Available Certifications:**
-- ✅ AWS Certified Cloud Practitioner (CLF-C02)
-- ✅ AWS Certified AI Practitioner (AIF-C01)
-- ✅ AWS Certified Solutions Architect - Associate
-- ✅ AWS Certified Developer - Associate
-- ✅ AWS Certified Data Engineer - Associate
-- ✅ AWS Certified Machine Learning Engineer - Associate
-- ✅ AWS Certified CloudOps Engineer - Associate
-**How to Claim:**
-1. Check email (including spam) for 'Thank you from the AWS Emerging Talent Community'
-2. Submit voucher request via your unique claim link before December 31, 2026 at 12:00 UTC
-3. Watch for Pearson VUE redemption instructions by January 15, 2027
-**Value:** $100–$150 per exam saved (100% off voucher)
-**Links:** [Main](https://builder.aws.com/) · [Certifications](https://aws.amazon.com/certification/)
+_7 active program(s) as of 2027-01-01_
 
 ### AWS — Builder Center Student Rewards
 Status: ✅ ACTIVE (Ongoing)

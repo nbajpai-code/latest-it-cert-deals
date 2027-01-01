@@ -1,12 +1,11 @@
 # 📊 Daily IT Certification Deal Tracker
-**Last Updated:** 2026-12-31  
+**Last Updated:** 2027-01-01  
 **Status:** Automated check completed ✅
 
 ---
 
-## 🎯 Currently Active Free / Discounted Programs (8 active)
+## 🎯 Currently Active Free / Discounted Programs (7 active)
 
-- **[AWS — Emerging Talent Community (ETC) — Final Farewell Voucher Claim](https://builder.aws.com/)** — $100–$150 per exam saved (100% off voucher) _(Expires: 2026-12-31)_
 - **[AWS — Builder Center Student Rewards](https://builder.aws.com/)** — $100 (exam) + ~$149 (Skill Builder) + $30 (credits) = $279 saved _(Expires: Ongoing)_
 - **[Oracle — OCI Foundations & AI Foundations — Always Free](https://mylearn.oracle.com/)** — $190 saved (2 free Foundations exams + free official training) _(Expires: Ongoing)_
 - **[Microsoft — Virtual Training Days, Partner LevelUp & Applied Skills](https://www.microsoft.com/en-us/events)** — $50–$165 per exam saved _(Expires: Ongoing)_
