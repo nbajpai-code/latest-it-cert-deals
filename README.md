@@ -3,7 +3,7 @@
 [![CI](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/latest-it-cert-deals/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nbajpai-code/latest-it-cert-deals)](https://github.com/nbajpai-code/latest-it-cert-deals/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Auto-updated:** Daily via GitHub Actions  
-> **Last check:** 2027-01-01
+> **Last check:** 2027-01-02
 > ℹ️ 1 deal(s) have expired and are hidden. Update `data/deals.json` to remove them.
 
 
@@ -25,7 +25,7 @@ and discount codes from major cloud providers and IT certification vendors — b
 
 ## 🎯 Active Free Voucher Programs
 
-_7 active program(s) as of 2027-01-01_
+_7 active program(s) as of 2027-01-02_
 
 ### AWS — Builder Center Student Rewards
 Status: ✅ ACTIVE (Ongoing)
